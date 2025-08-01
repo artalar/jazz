@@ -41,7 +41,7 @@ describe("experimental_defineRequest", () => {
       group.addMember("everyone", "writer");
 
       const userRequest = experimental_defineRequest({
-        path: "https://api.example.com/api/user",
+        url: "https://api.example.com/api/user",
         workerId: worker.id,
         request: {
           name: z.string(),
@@ -138,7 +138,7 @@ describe("experimental_defineRequest", () => {
       });
 
       const userRequest = experimental_defineRequest({
-        path: "https://api.example.com/api/user",
+        url: "https://api.example.com/api/user",
         workerId: worker.id,
         request: {
           name: z.string(),

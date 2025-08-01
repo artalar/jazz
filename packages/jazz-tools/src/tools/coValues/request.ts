@@ -62,7 +62,13 @@ interface RequestOptions<
    * This path may be used to setup server handlers in classic servers.
    * The path is required for client calls to send requests to the server.
    */
-  path: string;
+  path?: string;
+
+  /**
+   * The URL endpoint for the HTTP route.
+   * @deprecated Use `path` instead. This property will be removed in a future version.
+   */
+  url?: string;
 
   /**
    * The id of the worker Account or Group.
@@ -358,7 +364,16 @@ class HttpRoute<
   ) {
     this.requestDefinition = parseSchemaAndResolve(params.request);
     this.responseDefinition = parseSchemaAndResolve(params.response);
-    this.path = params.path;
+    
+    // Support both path and url (url is deprecated)
+    if (params.path && params.url) {
+      throw new TypeError("Cannot specify both 'path' and 'url'. Use 'path' instead (url is deprecated)");
+    }
+    if (!params.path && !params.url) {
+      throw new TypeError("Either 'path' or 'url' must be specified. Use 'path' (url is deprecated)");
+    }
+    
+    this.path = params.path || params.url!;
     this.workerId = params.workerId;
 
     if (params.workerId === undefined) {
