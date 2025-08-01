@@ -44,7 +44,7 @@ The `generate-env.ts` script creates the necessary environment variables for Jaz
 ### Server API Definition
 ```typescript
 const playRequest = experimental_defineRequest({
-  url: "/api/play",
+  path: "/api/play",
   workerId,
   request: {
     schema: {

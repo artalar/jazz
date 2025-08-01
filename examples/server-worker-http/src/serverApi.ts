@@ -4,7 +4,7 @@ import { Game, WaitingRoom } from "./schema";
 const workerId = process.env.NEXT_PUBLIC_JAZZ_WORKER_ACCOUNT!;
 
 const createGameRequest = experimental_defineRequest({
-  url: "/api/create-game",
+  path: "/api/create-game",
   workerId,
   request: {},
   response: {
@@ -14,7 +14,7 @@ const createGameRequest = experimental_defineRequest({
 });
 
 const joinGameRequest = experimental_defineRequest({
-  url: "/api/join-game",
+  path: "/api/join-game",
   workerId,
   request: {
     schema: {
@@ -46,7 +46,7 @@ const joinGameRequest = experimental_defineRequest({
 });
 
 const newGameRequest = experimental_defineRequest({
-  url: "/api/new-game",
+  path: "/api/new-game",
   workerId,
   request: {
     schema: {
@@ -83,7 +83,7 @@ const newGameRequest = experimental_defineRequest({
 });
 
 const playRequest = experimental_defineRequest({
-  url: "/api/play",
+  path: "/api/play",
   workerId,
   request: {
     schema: {

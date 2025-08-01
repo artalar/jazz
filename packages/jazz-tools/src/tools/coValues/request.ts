@@ -58,10 +58,11 @@ interface RequestOptions<
   ResponseResolve extends ResolveQuery<CoMapSchema<ResponseShape>>,
 > {
   /**
-   * The URL endpoint for the HTTP route.
-   * This is used by the client to send requests to the server.
+   * The path endpoint for the HTTP route.
+   * This path may be used to setup server handlers in classic servers.
+   * The path is required for client calls to send requests to the server.
    */
-  url: string;
+  path: string;
 
   /**
    * The id of the worker Account or Group.
@@ -344,7 +345,7 @@ class HttpRoute<
     schema: CoreCoMapSchema;
     resolve: any;
   };
-  private url: string;
+  public path: string;
   private workerId: string;
 
   constructor(
@@ -357,7 +358,7 @@ class HttpRoute<
   ) {
     this.requestDefinition = parseSchemaAndResolve(params.request);
     this.responseDefinition = parseSchemaAndResolve(params.response);
-    this.url = params.url;
+    this.path = params.path;
     this.workerId = params.workerId;
 
     if (params.workerId === undefined) {
@@ -376,7 +377,7 @@ class HttpRoute<
       throw new JazzRequestError("Worker account not found", 400);
     }
 
-    const response = await fetch(this.url, {
+    const response = await fetch(this.path, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

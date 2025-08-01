@@ -23,7 +23,7 @@ import { Event, Ticket } from "./schema";
 const workerId = process.env.NEXT_PUBLIC_JAZZ_WORKER_ACCOUNT!;
 
 export const bookEventTicket = experimental_defineRequest({
-  url: "/api/book-event-ticket",
+  path: "/api/book-event-ticket",
   // The id of the worker Account or Group
   workerId,
   // The schema definition of the data we send to the server
