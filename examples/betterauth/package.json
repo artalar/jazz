@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "next dev --turbopack",
+		"dev": "pnpm generate-env && next dev --turbopack",
 		"build": "next build",
 		"start": "next start",
 		"lint": "next lint",
@@ -11,7 +11,8 @@
 		"format-and-lint:fix": "biome check . --write",
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui",
-		"email": "email dev --dir src/components/emails"
+		"email": "email dev --dir src/components/emails",
+		"generate-env": "tsx generate-env.ts"
 	},
 	"dependencies": {
 		"@icons-pack/react-simple-icons": "^12.8.0",
@@ -43,6 +44,7 @@
 		"jazz-run": "workspace:*",
 		"react-email": "^4.0.11",
 		"tailwindcss": "^4",
-		"typescript": "^5"
+		"typescript": "^5",
+		"tsx": "^4.19.3"
 	}
 }
