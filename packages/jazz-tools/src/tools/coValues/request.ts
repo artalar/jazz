@@ -58,10 +58,24 @@ interface RequestOptions<
   ResponseResolve extends ResolveQuery<CoMapSchema<ResponseShape>>,
 > {
   /**
-   * The URL endpoint for the HTTP route.
-   * This is used by the client to send requests to the server.
+   * The path endpoint for the HTTP route.
+   * This path may be used to setup server handlers in classic servers.
+   * The path is required for client calls to send requests to the server.
    */
-  url: string;
+  path?: string;
+
+  /**
+   * The origin (base URL) for the HTTP requests.
+   * If provided, will be combined with the path to form the complete URL.
+   * If not provided, the path should be a complete URL.
+   */
+  origin?: string;
+
+  /**
+   * The URL endpoint for the HTTP route.
+   * @deprecated Use `path` instead. This property will be removed in a future version.
+   */
+  url?: string;
 
   /**
    * The id of the worker Account or Group.
@@ -344,7 +358,8 @@ export class HttpRoute<
     schema: CoreCoMapSchema;
     resolve: any;
   };
-  private url: string;
+  public path: string;
+  public origin?: string;
   private workerId: string;
 
   constructor(
@@ -357,7 +372,17 @@ export class HttpRoute<
   ) {
     this.requestDefinition = parseSchemaAndResolve(params.request);
     this.responseDefinition = parseSchemaAndResolve(params.response);
-    this.url = params.url;
+    
+    // Support both path and url (url is deprecated)
+    if (params.path && params.url) {
+      throw new TypeError("Cannot specify both 'path' and 'url'. Use 'path' instead (url is deprecated)");
+    }
+    if (!params.path && !params.url) {
+      throw new TypeError("Either 'path' or 'url' must be specified. Use 'path' (url is deprecated)");
+    }
+    
+    this.path = params.path || params.url!;
+    this.origin = params.origin;
     this.workerId = params.workerId;
 
     if (params.workerId === undefined) {
@@ -376,7 +401,10 @@ export class HttpRoute<
       throw new JazzRequestError("Worker account not found", 400);
     }
 
-    const response = await fetch(this.url, {
+    // Construct the full URL
+    const url = this.origin ? `${this.origin}${this.path}` : this.path;
+    
+    const response = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -47,6 +47,29 @@ export const bookEventTicket = experimental_defineRequest({
 ```
 </CodeGroup>
 
+<Callout type="info">
+**New API Options**: You can now use `path` and `origin` instead of `url` for better flexibility:
+
+```ts
+// Using path and origin (recommended for configurable environments)
+export const bookEventTicket = experimental_defineRequest({
+  path: "/api/book-event-ticket",
+  origin: process.env.API_ORIGIN || "https://api.example.com",
+  workerId,
+  // ... rest of the config
+});
+
+// Using just path (for relative URLs)
+export const bookEventTicket = experimental_defineRequest({
+  path: "/api/book-event-ticket",
+  workerId,
+  // ... rest of the config
+});
+```
+
+The `path` may be used to setup server handlers in classic servers. The `path` is required for client calls to send requests to the server. The `url` property is still supported but deprecated.
+</Callout>
+
 ### Setting up the Server Worker
 
 We need to start a Server Worker instance that will be able to sync data with the sync server, and handle the requests.
